@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Impact | SDG 2 Zero Hunger</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#205b38;--dark:#163f29;--orange:#df773b;--gold:#e9bd55;--cream:#fff9f1;--sage:#edf3e8;--ink:#263b2d;--muted:#68766b}
+body{font-family:Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
+header{background:white;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 6%;box-shadow:0 3px 16px #163f2910;position:sticky;top:0;z-index:10;flex-wrap:wrap}
+.logo{text-decoration:none;color:var(--green);font-weight:800;font-size:21px;display:flex;align-items:center;gap:10px}
+.logo-icon{font-size:29px}.logo small{display:block;font-size:10px;letter-spacing:2px;color:var(--orange)}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:13px;font-weight:700;padding:9px 11px;border-radius:20px;color:#425747}
+nav a:hover,nav a.active{background:var(--green);color:white}
+.hero{padding:85px 8%;background:linear-gradient(100deg,#163f29ed,#205b38b0),url("https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1600") center/cover;color:white}
+.hero-inner{max-width:760px}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:800}
+h1{font-size:clamp(39px,5vw,59px);line-height:1.12;margin:14px 0 18px}
+.hero p{font-size:17px;max-width:620px;color:#edf3ed}
+.section{padding:72px 8%}
+.section-head{text-align:center;max-width:700px;margin:0 auto 38px}
+.section-head .eyebrow{color:var(--orange)}
+h2{font-size:clamp(27px,3vw,36px);color:var(--green);line-height:1.2;margin:8px 0 12px}
+.section-head p{color:var(--muted)}
+.intro{max-width:920px;margin:auto;text-align:center}
+.intro p{font-size:17px;color:var(--muted)}
+.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.impact-card{background:white;padding:28px;border-radius:12px;border:1px solid #e8e8dc;border-top:4px solid var(--gold)}
+.impact-card .icon{font-size:32px}
+.impact-card h3{color:var(--green);margin:12px 0 7px}
+.impact-card p{font-size:14px;color:var(--muted)}
+.case-study{background:var(--sage)}
+.case-layout{max-width:1050px;margin:auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:38px;align-items:center}
+.case-label{color:var(--orange);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.case-number{font-size:clamp(43px,6vw,65px);line-height:1.1;color:var(--green);font-weight:800;margin:13px 0}
+.case-copy h2{font-size:33px}
+.case-copy p{color:var(--muted);margin:12px 0}
+.source{font-size:12px;color:#718073;margin-top:17px}
+.source a{color:var(--green);font-weight:700}
+.pathways{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pathway{background:white;padding:25px;border-radius:11px;border:1px solid #e8e8dc}
+.pathway .icon{font-size:30px}
+.pathway h3{color:var(--green);margin:9px 0}
+.pathway p{font-size:14px;color:var(--muted)}
+.action-section{background:#fff2e5}
+.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.action{background:white;padding:24px;border-radius:11px;border:1px solid #f0dfcc}
+.action h3{color:var(--green);margin:9px 0}
+.action p{font-size:14px;color:var(--muted)}
+.action a{display:inline-block;color:var(--green);font-size:13px;font-weight:800;margin-top:14px;text-decoration:none}
+.action a:hover{color:var(--orange)}
+.goal{max-width:1000px;margin:auto;background:var(--dark);color:white;padding:42px;border-radius:14px;display:flex;align-items:center;gap:28px}
+.goal-number{font-size:54px;font-weight:800;color:var(--gold);line-height:1}
+.goal h2{color:white}
+.goal p{color:#e1ece1}
+.goal-copy{flex:1}
+.cta{margin:70px 8%;text-align:center}
+.cta h2{font-size:34px}
+.cta p{color:var(--muted)}
+.cta a{display:inline-block;background:var(--green);color:white;text-decoration:none;padding:13px 22px;border-radius:6px;font-weight:700;margin-top:20px}
+.cta a:hover{background:var(--dark)}
+footer{background:var(--dark);color:#dce8dc;text-align:center;padding:28px 15px;font-size:13px}
+footer strong{color:white;letter-spacing:1px}
+@media(max-width:800px){.impact-grid,.pathways,.action-grid{grid-template-columns:1fr}.case-layout{grid-template-columns:1fr}.goal{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){header{justify-content:center}nav{justify-content:center}nav a{font-size:11px;padding:7px}.hero{padding:65px 7%}.section{padding:55px 6%}.goal{padding:28px}.cta{margin:50px 6%}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html"><span class="logo-icon">🌾</span><span>SDG 2<small>ZERO HUNGER</small></span></a>
+<nav>
+<a href="index.html">Home</a><a href="about.html">About</a><a href="donate.html">Donate Food</a><a href="find.html">Find Food</a><a class="active" href="impact.html">Our Impact</a><a href="games.html">Games & Rewards</a>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="hero-inner">
+<span class="eyebrow">UNDERSTANDING THE DIFFERENCE</span>
+<h1>Creating Change, One Action at a Time.</h1>
+<p>Ending hunger is about more than providing food. It means building stronger communities, reducing food waste and making nutritious food accessible to everyone.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="intro">
+<span class="eyebrow">WHY IT MATTERS</span>
+<h2>What Does Real Impact Look Like?</h2>
+<p>Progress towards Zero Hunger happens when people, communities, organisations and governments work together. Every part of the food system matters — from how food is grown to how it reaches the people who need it.</p>
+</div>
+</section>
+
+<section class="section" style="padding-top:0">
+<div class="section-head">
+<span class="eyebrow">THREE AREAS OF CHANGE</span>
+<h2>Where Change Begins</h2>
+<p>These are three important ways communities can make progress towards a world without hunger.</p>
+</div>
+<div class="impact-grid">
+<article class="impact-card"><div class="icon">🥗</div><h3>Better Food Access</h3><p>Food assistance programmes can help individuals and families access meals and essential groceries when they need support.</p></article>
+<article class="impact-card"><div class="icon">♻️</div><h3>Less Food Waste</h3><p>Rescuing suitable surplus food and improving distribution can help useful resources reach communities instead of being wasted.</p></article>
+<article class="impact-card"><div class="icon">🌱</div><h3>Stronger Food Systems</h3><p>Sustainable farming, responsible consumption and better food systems can support long-term food security.</p></article>
+</div>
+</section>
+
+<section class="section case-study">
+<div class="case-layout">
+<div>
+<span class="case-label">SINGAPORE EXAMPLE · 2025</span>
+<div class="case-number">700,000 kg</div>
+<p class="muted">of food support reported by The Food Bank Singapore in 2025.</p>
+</div>
+<div class="case-copy">
+<h2>Real Organisations. Real Community Work.</h2>
+<p>The Food Bank Singapore reported providing 700,000 kg of food support to vulnerable communities through its beneficiary partners in 2025. Its work demonstrates how food collection, redistribution and partnerships can contribute to food security.</p>
+<p>This is an example of the work being done by an established organisation in Singapore. It is not a result or achievement claimed by this student website.</p>
+<p class="source">Source: The Food Bank Singapore, Our Impact. <a href="https://foodbank.sg/our-impact/" target="_blank" rel="noopener">Read the organisation's impact page ↗</a></p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-head">
+<span class="eyebrow">THE BIGGER PICTURE</span>
+<h2>How Food Support Creates Change</h2>
+<p>Food assistance can make a difference beyond the meal itself.</p>
+</div>
+<div class="pathways">
+<article class="pathway"><div class="icon">👨‍👩‍👧‍👦</div><h3>Supporting Families</h3><p>Reliable food support can help families manage essential household needs and reduce pressure on food expenses.</p></article>
+<article class="pathway"><div class="icon">🏫</div><h3>Supporting Children</h3><p>Access to nutritious food is important for children's wellbeing, learning and development.</p></article>
+<article class="pathway"><div class="icon">🌏</div><h3>Supporting Sustainability</h3><p>Reducing food waste helps use land, water, energy and other resources more responsibly.</p></article>
+</div>
+</section>
+
+<section class="section action-section">
+<div class="section-head">
+<span class="eyebrow">BE PART OF THE SOLUTION</span>
+<h2>What Can You Do?</h2>
+<p>You do not need to be part of a large organisation to take meaningful action.</p>
+</div>
+<div class="action-grid">
+<article class="action"><div class="icon">🥫</div><h3>Donate Suitable Food</h3><p>Check what local food organisations need and donate safe, suitable items.</p><a href="donate.html">Explore food donations →</a></article>
+<article class="action"><div class="icon">🧺</div><h3>Reduce Food Waste</h3><p>Plan meals, store food properly and use ingredients before buying more.</p><a href="https://www.nea.gov.sg/our-services/waste-management" target="_blank" rel="noopener">Explore NEA resources ↗</a></article>
+<article class="action"><div class="icon">🤝</div><h3>Support Your Community</h3><p>Learn about food assistance, volunteer opportunities and community programmes.</p><a href="find.html">Find support organisations →</a></article>
+</div>
+</section>
+
+<section class="section" style="padding-top:0">
+<div class="goal">
+<div class="goal-number">02</div>
+<div class="goal-copy">
+<span class="eyebrow">UNITED NATIONS SUSTAINABLE DEVELOPMENT GOAL</span>
+<h2>Zero Hunger by 2030</h2>
+<p>SDG 2 aims to end hunger, achieve food security, improve nutrition and promote sustainable agriculture. Reaching this goal requires action at every level — globally, nationally and locally.</p>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<h2>Change Starts With Us.</h2>
+<p>Learn, share, contribute and help create a future where everyone has access to nutritious food.</p>
+<a href="donate.html">Take Action Today →</a>
+</section>
+</main>
+
+<footer><strong>SDG 2 | ZERO HUNGER</strong><p>Building awareness. Inspiring action. Working towards a world without hunger.</p></footer>
+</body>
+</html>
