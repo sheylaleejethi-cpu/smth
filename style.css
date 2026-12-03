@@ -1,143 +1,549 @@
 
-/* =========================
-   HEADER DESIGN
-========================= */
+/* ========================================
+   ZERO HUNGER WEBSITE
+   COLOURFUL CHARITY DESIGN
+======================================== */
 
-header {
-    width: 100%;
-    min-height: 90px;
-    padding: 15px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #ffffff;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+* {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
-/* =========================
-   LOGO
-========================= */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fff9ef;
+    color: #244b35;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.site-header {
+    min-height: 82px;
+    padding: 14px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    background: #174c32;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+}
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    color: #fff8e9;
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.1;
 }
 
-.logo-icon {
-    font-size: 42px;
+.logo-symbol {
+    font-size: 32px;
+}
+
+.logo small {
     display: block;
+    color: #ffd27a;
+    font-size: 10px;
+    letter-spacing: 3px;
 }
 
-.logo-text h2 {
-    color: #176b3a;
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: 1px;
+.site-header nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.site-header nav a {
+    color: #fff9ed;
+    padding: 10px 13px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+.site-header nav a:hover,
+.site-header nav a.active {
+    background: #f5b942;
+    color: #174c32;
+}
+
+/* ========================================
+   DONATION HERO
+======================================== */
+
+.donate-hero {
+    min-height: 590px;
+    padding: 75px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+
+    background:
+        radial-gradient(circle at 8% 15%, #ffe0a7 0, transparent 27%),
+        radial-gradient(circle at 90% 90%, #f5a58d 0, transparent 28%),
+        linear-gradient(125deg, #fff0d5, #f9d9c9 55%, #d8ebce);
+}
+
+.hero-text {
+    max-width: 570px;
+}
+
+.hero-label {
+    display: inline-block;
+    background: #fff8e8;
+    color: #df704d;
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 23px;
+}
+
+.hero-text h1 {
+    color: #174c32;
+    font-size: clamp(44px, 5.5vw, 70px);
+    line-height: 1.08;
+    margin-bottom: 22px;
+    letter-spacing: -2px;
+}
+
+.hero-text h1 span {
+    color: #e47751;
+}
+
+.hero-text p {
+    color: #526a58;
+    font-size: 17px;
+    max-width: 480px;
+    margin-bottom: 30px;
+}
+
+.orange-button {
+    display: inline-block;
+    background: #f28a38;
+    color: #183f2b;
+    padding: 15px 28px;
+    border-radius: 30px;
+    font-weight: 800;
+    box-shadow: 0 7px 0 #d66b2e;
+    transition: 0.25s;
+}
+
+.orange-button:hover {
+    background: #ffc65d;
+    transform: translateY(-3px);
+}
+
+.hero-picture {
+    position: relative;
+    padding: 13px;
+    background: #fffaf0;
+    border-radius: 30px;
+    box-shadow: 0 18px 45px rgba(93, 67, 40, 0.18);
+    transform: rotate(2deg);
+}
+
+.hero-picture img {
+    display: block;
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 22px;
+}
+
+.picture-caption {
+    padding: 15px 8px 5px;
+    text-align: center;
+    color: #174c32;
+    font-weight: bold;
+}
+
+/* ========================================
+   COLOUR STRIP
+======================================== */
+
+.colour-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    color: #174c32;
+    font-weight: bold;
+}
+
+.colour-strip div {
+    padding: 22px 12px;
+}
+
+.colour-strip div:nth-child(1) {
+    background: #f8bd65;
+}
+
+.colour-strip div:nth-child(2) {
+    background: #f29b83;
+}
+
+.colour-strip div:nth-child(3) {
+    background: #b8d8a8;
+}
+
+/* ========================================
+   INTRODUCTION
+======================================== */
+
+.donation-intro {
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+    padding: 85px 25px 75px;
+}
+
+.section-label {
+    color: #e47751;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.donation-intro h2 {
+    color: #174c32;
+    font-size: clamp(30px, 4vw, 43px);
+    margin: 12px 0 15px;
+}
+
+.donation-intro p {
+    color: #68776a;
+    font-size: 17px;
+}
+
+/* ========================================
+   DONATION FORM AREA
+======================================== */
+
+.donation-area {
+    padding: 75px 7%;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: stretch;
+    gap: 35px;
+
+    background:
+        radial-gradient(circle at 0% 100%, #f8c88d 0, transparent 35%),
+        radial-gradient(circle at 100% 0%, #a9d4a5 0, transparent 35%),
+        #f8e3d4;
+}
+
+/* GREEN INFORMATION PANEL */
+
+.donation-info {
+    padding: 45px;
+    border-radius: 27px;
+    color: white;
+
+    background:
+        linear-gradient(145deg, rgba(23,76,50,0.96), rgba(42,124,72,0.94)),
+        #174c32;
+
+    box-shadow: 0 15px 35px rgba(31, 79, 48, 0.18);
+}
+
+.info-tag {
+    display: inline-block;
+    color: #ffcf73;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.donation-info h2 {
+    font-size: 48px;
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.donation-info h2 span {
+    color: #ffbd59;
+}
+
+.donation-info > p {
+    color: #e0efdf;
+    margin-bottom: 25px;
+}
+
+.guideline-card {
+    background: #fff4dd;
+    color: #244b35;
+    padding: 25px;
+    border-radius: 18px;
+    border-left: 6px solid #f4ad45;
+}
+
+.guideline-card h3 {
+    margin-bottom: 12px;
+}
+
+.guideline-card ul {
+    padding-left: 20px;
+}
+
+.guideline-card li {
+    margin: 7px 0;
+}
+
+.little-message {
+    color: #ffda8a;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+/* FORM PANEL */
+
+.form-panel {
+    background: #fffdf7;
+    padding: 42px;
+    border-radius: 27px;
+    border: 3px solid #f1bd69;
+    box-shadow: 0 15px 35px rgba(100, 72, 40, 0.12);
+}
+
+.form-panel h2 {
+    color: #174c32;
+    font-size: 30px;
+}
+
+.form-subtitle {
+    color: #7a8378;
+    margin: 7px 0 25px;
+}
+
+.food-donation-form,
+#foodForm {
+    display: flex;
+    flex-direction: column;
+}
+
+#foodForm label {
+    color: #315c40;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 14px 0 6px;
+}
+
+#foodForm input,
+#foodForm select,
+#foodForm textarea {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #eadfc9;
+    background: #fff9ed;
+    border-radius: 11px;
+    font: inherit;
+    color: #244b35;
+    outline: none;
+    transition: 0.2s;
+}
+
+#foodForm input:focus,
+#foodForm select:focus,
+#foodForm textarea:focus {
+    border-color: #e99a50;
+    box-shadow: 0 0 0 3px rgba(233,154,80,0.15);
+}
+
+#foodForm textarea {
+    resize: vertical;
+}
+
+.submit-button {
+    border: none;
+    background: #ed8740;
+    color: #173f2b;
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 25px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.submit-button:hover {
+    background: #ffc45c;
+    transform: translateY(-2px);
+}
+
+.form-message {
+    color: #21834b;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.form-note {
+    color: #85877e;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+/* ========================================
+   ENDING BANNER
+======================================== */
+
+.donation-ending {
+    margin: 70px 7%;
+    padding: 45px 6%;
+    border-radius: 27px;
+    background: linear-gradient(110deg, #f4a17f, #ffd27a, #b9d9a9);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.donation-ending span {
+    color: #174c32;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.donation-ending h2 {
+    color: #174c32;
+    font-size: clamp(26px, 4vw, 39px);
+    margin: 8px 0;
+}
+
+.donation-ending p {
+    color: #385b42;
+}
+
+.ending-decoration {
+    font-size: 40px;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+    text-align: center;
+    padding: 28px 15px;
+    background: #174c32;
+    color: #fff5df;
+    font-size: 14px;
+}
+
+/* ========================================
+   OTHER PAGE SUPPORT
+======================================== */
+
+button {
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ========================================
+   MOBILE DESIGN
+======================================== */
+
+@media (max-width: 850px) {
+
+    .site-header {
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .site-header nav {
+        justify-content: center;
+    }
+
+    .donate-hero {
+        grid-template-columns: 1fr;
+        padding: 55px 7%;
+    }
+
+    .hero-picture img {
+        height: 300px;
+    }
+
+    .donation-area {
+        grid-template-columns: 1fr;
+        padding: 45px 6%;
+    }
+
+    .colour-strip {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .site-header nav a {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    .hero-text h1 {
+        font-size: 45px;
+    }
+
+    .form-panel,
+    .donation-info {
+        padding: 25px;
+    }
+
+    .donation-info h2 {
+        font-size: 39px;
+    }
+
+    .donation-ending {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ending-decoration {
+        font-size: 30px;
+    }
+}
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.1;
+}
+
+.logo h1 {
+    color: #218838;
+    font-size: 30px;
+    font-weight: 800;
     margin: 0;
 }
 
-.logo-text p {
-    color: #777777;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin: 4px 0 0;
-}
-
-/* =========================
-   NAVIGATION BAR
-========================= */
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-nav a {
-    color: #333333;
-    text-decoration: none;
+.logo p {
+    color: #d4a017;
     font-size: 14px;
-    font-weight: 600;
-    padding: 12px 16px;
-    border-radius: 30px;
-    transition: all 0.3s ease;
-}
-
-/* HOVER EFFECT */
-
-nav a:hover {
-    background: #e8f5eb;
-    color: #176b3a;
-    transform: translateY(-3px);
-}
-
-/* ACTIVE LINK */
-
-nav a.active {
-    background: #176b3a;
-    color: white;
-}
-
-/* =========================
-   DONATE BUTTON
-========================= */
-
-nav a[href="donate.html"] {
-    background: #ff9f1c;
-    color: white;
-    font-weight: 800;
-    padding: 13px 22px;
-    border-radius: 30px;
-    box-shadow: 0 4px 12px rgba(255, 159, 28, 0.25);
-}
-
-nav a[href="donate.html"]:hover {
-    background: #ed8700;
-    box-shadow: 0 6px 16px rgba(255, 159, 28, 0.35);
-    transform: translateY(-3px);
-}
-
-/* =========================
-   MOBILE RESPONSIVE
-========================= */
-
-@media screen and (max-width: 950px) {
-
-    header {
-        flex-direction: column;
-        gap: 20px;
-        padding: 20px;
-    }
-
-    nav {
-        justify-content: center;
-        flex-wrap: wrap;
-    }
-
-    nav a {
-        font-size: 13px;
-        padding: 10px 13px;
-    }
-}
-
-@media screen and (max-width: 500px) {
-
-    .logo-text h2 {
-        font-size: 19px;
-    }
-
-    nav {
-        gap: 5px;
-    }
-
-    nav a {
-        font-size: 12px;
-        padding: 9px 11px;
-    }
-}
+    font-weight: 700;
+    margin: 3px 0 0;
+} 
