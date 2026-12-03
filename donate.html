@@ -4,71 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Donate Food | SDG 2 Zero Hunger</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--green:#205b38;--dark:#163f29;--orange:#df773b;--gold:#e9bd55;--cream:#fff9f1;--sage:#edf3e8;--ink:#263b2d;--muted:#68766b}
-body{font-family:Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
-a{color:inherit}
-header{background:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 6%;box-shadow:0 3px 16px #163f2910;position:sticky;top:0;z-index:10;flex-wrap:wrap}
-.logo{text-decoration:none;color:var(--green);font-weight:800;font-size:21px;display:flex;align-items:center;gap:10px}
-.logo-icon{font-size:29px}.logo small{display:block;font-size:10px;letter-spacing:2px;color:var(--orange)}
-nav{display:flex;gap:5px;flex-wrap:wrap}
-nav a{text-decoration:none;font-size:13px;font-weight:700;padding:9px 11px;border-radius:20px;color:#425747}
-nav a:hover,nav a.active{background:var(--green);color:white}
-.hero{padding:90px 8%;color:white;background:linear-gradient(90deg,#163f29ed,#205b38a8),url("https://images.unsplash.com/photo-1542838132-92c53300491e?w=1600") center/cover}
-.hero-inner{max-width:760px}
-.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:800}
-h1{font-size:clamp(38px,5vw,60px);line-height:1.12;margin:14px 0 18px}
-.hero p{font-size:17px;max-width:610px;color:#eef4ed}
-.button{display:inline-block;background:var(--orange);color:white;text-decoration:none;padding:13px 22px;border-radius:6px;font-weight:700;margin-top:24px}
-.button:hover{background:#c45e27}
-.section{padding:72px 8%}
-.section-head{text-align:center;max-width:690px;margin:0 auto 38px}
-.section-head .eyebrow{color:var(--orange)}
-h2{font-size:clamp(27px,3vw,36px);line-height:1.2;color:var(--green);margin:8px 0 12px}
-.section-head p,.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.card{background:white;border:1px solid #e9e8dc;border-radius:12px;padding:24px;box-shadow:0 7px 22px #163f2908}
-.food-card{text-align:left;border-top:4px solid var(--gold)}
-.food-card .icon{font-size:34px}
-.food-card h3{color:var(--green);margin:10px 0 5px;font-size:17px}
-.food-card p{font-size:13px;color:var(--muted)}
-.note{margin-top:24px;background:#fff4e7;border-left:4px solid var(--orange);padding:17px 20px;border-radius:7px;font-size:14px}
-.form-area{background:var(--sage)}
-.form-layout{max-width:1080px;margin:auto;display:grid;grid-template-columns:.85fr 1.15fr;gap:42px;align-items:start}
-.form-intro{padding:20px 0}
-.form-intro h2{font-size:34px}
-.point{display:flex;gap:13px;margin:22px 0}
-.point span{font-size:25px}
-.point strong{color:var(--green)}
-.form-card{background:white;padding:32px;border-radius:14px;box-shadow:0 12px 35px #163f2910}
-.form-card h2{font-size:26px}
-.form-card>p{color:var(--muted);font-size:14px;margin-bottom:22px}
-label{display:block;font-weight:700;font-size:13px;color:#34513d;margin-bottom:6px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #d8e1d6;border-radius:6px;background:#fffefa;font:14px Arial;color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:2px solid #9bbda2;border-color:var(--green)}
-.field{margin-bottom:16px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-textarea{min-height:90px;resize:vertical}
-.submit{width:100%;border:0;border-radius:6px;background:var(--green);color:white;font-weight:700;padding:14px;font-size:15px;cursor:pointer}
-.submit:hover{background:var(--dark)}
-.smallprint{text-align:center;color:#7b887d;font-size:11px;margin-top:12px}
-#confirmation{display:none;margin-top:18px;padding:16px;border-radius:8px;background:#edf7ed;border:1px solid #acd0ae;color:var(--green)}
-.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.guide{border-top:4px solid var(--orange)}
-.guide .icon{font-size:27px}
-.guide h3{color:var(--green);margin:8px 0}
-.guide p{font-size:14px;color:var(--muted)}
-.org-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.org-links a{color:var(--green);font-weight:700;font-size:13px}
-.cta{margin:0 8% 70px;background:var(--dark);color:white;text-align:center;padding:45px 25px;border-radius:14px}
-.cta h2{color:white}.cta p{color:#e2ede3}
-.cta a{display:inline-block;background:var(--gold);color:var(--dark);padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:700;margin-top:18px}
-footer{background:var(--dark);color:#dce8dc;text-align:center;padding:28px 15px;font-size:13px}
-footer strong{color:white;letter-spacing:1px}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.form-layout{grid-template-columns:1fr}.guides{grid-template-columns:1fr}}
-@media(max-width:600px){header{justify-content:center}nav{justify-content:center}nav a{font-size:11px;padding:7px}.hero{padding:65px 7%}.section{padding:55px 6%}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.form-card{padding:22px}.cta{margin:0 5% 50px}}
-</style>
+<link rel="stylesheet" href="donate.css">
+
 </head>
 <body>
 <header>
