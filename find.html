@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Food Support | SDG 2 Zero Hunger</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#205b38;--dark:#163f29;--orange:#df773b;--gold:#e9bd55;--cream:#fff9f1;--sage:#edf3e8;--ink:#263b2d;--muted:#68766b}
+body{font-family:Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
+header{background:white;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 6%;box-shadow:0 3px 16px #163f2910;position:sticky;top:0;z-index:10;flex-wrap:wrap}
+.logo{text-decoration:none;color:var(--green);font-weight:800;font-size:21px;display:flex;align-items:center;gap:10px}
+.logo-icon{font-size:29px}.logo small{display:block;font-size:10px;letter-spacing:2px;color:var(--orange)}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:13px;font-weight:700;padding:9px 11px;border-radius:20px;color:#425747}
+nav a:hover,nav a.active{background:var(--green);color:white}
+.hero{padding:78px 8%;background:linear-gradient(110deg,#163f29,#286b43);color:white}
+.hero-inner{max-width:850px}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:800}
+h1{font-size:clamp(38px,5vw,56px);line-height:1.12;margin:14px 0}
+.hero p{max-width:650px;color:#eaf1e9;font-size:17px}
+.section{padding:68px 8%}
+.section-head{text-align:center;max-width:700px;margin:0 auto 34px}
+.section-head .eyebrow{color:var(--orange)}
+h2{font-size:clamp(27px,3vw,36px);color:var(--green);line-height:1.2;margin:8px 0 12px}
+.section-head p{color:var(--muted)}
+.search-panel{max-width:900px;margin:-28px auto 0;position:relative;background:white;border-radius:12px;padding:25px;box-shadow:0 12px 35px #163f2918}
+.search-panel label{display:block;font-weight:700;color:var(--green);margin-bottom:8px}
+.search-row{display:flex;gap:10px}
+.search-row input{flex:1;min-width:0;padding:14px;border:1px solid #d8e1d6;border-radius:6px;font-size:15px}
+.search-row button{border:0;background:var(--green);color:white;padding:0 22px;border-radius:6px;font-weight:700;cursor:pointer}
+.search-row button:hover{background:var(--dark)}
+.search-hint{font-size:12px;color:var(--muted);margin-top:10px}
+.directory{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.org{background:white;border:1px solid #e7e8dd;border-radius:12px;padding:25px;display:flex;flex-direction:column;box-shadow:0 7px 22px #163f2908}
+.org-top{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.org-icon{font-size:30px}
+.tag{font-size:10px;letter-spacing:1px;text-transform:uppercase;background:var(--sage);color:var(--green);padding:6px 9px;border-radius:20px;font-weight:800}
+.org h3{color:var(--green);font-size:20px;margin:13px 0 7px}
+.org p{color:var(--muted);font-size:14px}
+.org .link{display:inline-block;margin-top:18px;color:var(--green);font-weight:800;font-size:13px;text-decoration:none}
+.org .link:hover{color:var(--orange)}
+.no-results{display:none;background:white;border-radius:10px;padding:25px;text-align:center;color:var(--muted);grid-column:1/-1}
+.feature{background:var(--sage)}
+.feature-box{max-width:1050px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.feature h2{font-size:34px}
+.feature p{color:var(--muted);margin:12px 0}
+.feature-link{display:inline-block;background:var(--green);color:white;text-decoration:none;padding:13px 20px;border-radius:6px;font-weight:700;margin-top:12px}
+.feature-link:hover{background:var(--dark)}
+.feature-side{background:white;border-radius:12px;padding:27px;border-left:5px solid var(--gold)}
+.feature-side h3{color:var(--green);margin-bottom:10px}
+.feature-side li{margin:8px 0 8px 20px;color:var(--muted);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:white;border:1px solid #e9e8dc;padding:24px;border-radius:11px}
+.step-number{font-size:12px;font-weight:800;color:var(--orange);letter-spacing:1px}
+.step h3{color:var(--green);margin:8px 0}
+.step p{font-size:14px;color:var(--muted)}
+.notice{max-width:1000px;margin:35px auto 0;padding:18px 20px;background:#fff3e5;border-left:4px solid var(--orange);border-radius:7px;font-size:13px;color:#655548}
+footer{background:var(--dark);color:#dce8dc;text-align:center;padding:28px 15px;font-size:13px}
+footer strong{color:white;letter-spacing:1px}
+@media(max-width:800px){.directory,.feature-box{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+@media(max-width:600px){header{justify-content:center}nav{justify-content:center}nav a{font-size:11px;padding:7px}.hero{padding:60px 7%}.section{padding:52px 6%}.search-row{flex-direction:column}.search-row button{padding:13px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html"><span class="logo-icon">🌾</span><span>SDG 2<small>ZERO HUNGER</small></span></a>
+<nav>
+<a href="index.html">Home</a><a href="about.html">About</a><a href="donate.html">Donate Food</a><a class="active" href="find.html">Find Food</a><a href="impact.html">Our Impact</a><a href="games.html">Games & Rewards</a>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="hero-inner">
+<span class="eyebrow">SUPPORT SHOULD BE WITHIN REACH</span>
+<h1>Finding Food Support Starts Here.</h1>
+<p>Explore food assistance resources in Singapore. Whether you are looking for meals, groceries or community support, these organisations and directories can help you find out where to begin.</p>
+</div>
+</section>
+
+<div class="search-panel">
+<label for="orgSearch">Search food support resources</label>
+<div class="search-row">
+<input type="search" id="orgSearch" placeholder="Try: meals, groceries, food bank..." aria-label="Search food support resources">
+<button type="button" id="clearSearch">Clear</button>
+</div>
+<p class="search-hint">Search by organisation name or the type of support you are looking for.</p>
+</div>
+
+<section class="section">
+<div class="section-head">
+<span class="eyebrow">SINGAPORE FOOD SUPPORT</span>
+<h2>Explore Support Organisations</h2>
+<p>Start with an organisation that matches the type of assistance you need. Contact them directly to ask about current programmes and eligibility.</p>
+</div>
+
+<div class="directory" id="directory">
+
+<article class="org" data-search="foodconnect government directory meals food rations vouchers fresh produce halal vegetarian delivery collection">
+<div class="org-top"><span class="org-icon">🔎</span><span class="tag">Official directory</span></div>
+<h3>FoodConnect Directory</h3>
+<p>A Singapore food-support directory that helps people explore organisations by region, dietary preference, type of food support and delivery arrangements.</p>
+<a class="link" href="https://foodconnect.gov.sg/directory/" target="_blank" rel="noopener">Explore FoodConnect ↗</a>
+</article>
+
+<article class="org" data-search="food bank singapore groceries food rations food support mobile pantry beneficiary partners">
+<div class="org-top"><span class="org-icon">🏦</span><span class="tag">Food distribution</span></div>
+<h3>The Food Bank Singapore</h3>
+<p>Collects donated and surplus food and redistributes it through a network of beneficiary partners, including community organisations and schools.</p>
+<a class="link" href="https://foodbank.sg/" target="_blank" rel="noopener">Visit official website ↗</a>
+</article>
+
+<article class="org" data-search="free food for all halal ready to eat meals delivery app based automated food aid">
+<div class="org-top"><span class="org-icon">🍱</span><span class="tag">Meal assistance</span></div>
+<h3>Free Food For All</h3>
+<p>Provides Halal-certified ready-to-eat meal support through programmes designed for individuals and families who need assistance.</p>
+<a class="link" href="https://www.freefood.org.sg/get-help" target="_blank" rel="noopener">Explore food assistance ↗</a>
+</article>
+
+<article class="org" data-search="willing hearts cooked meals soup kitchen daily food assistance social worker">
+<div class="org-top"><span class="org-icon">🍲</span><span class="tag">Cooked meals</span></div>
+<h3>Willing Hearts</h3>
+<p>Operates a soup kitchen and provides meal support. Its website explains how people can enquire about assistance and referrals.</p>
+<a class="link" href="https://willinghearts.org.sg/services/" target="_blank" rel="noopener">View services and enquiries ↗</a>
+</article>
+
+<article class="org" data-search="food from the heart groceries bread community shop food packs families seniors">
+<div class="org-top"><span class="org-icon">❤️</span><span class="tag">Community support</span></div>
+<h3>Food from the Heart</h3>
+<p>Runs food programmes including community food packs, bread distribution and community shops for families and seniors.</p>
+<a class="link" href="https://foodfromtheheart.sg/" target="_blank" rel="noopener">Visit official website ↗</a>
+</article>
+
+<article class="org" data-search="supportgowhere government social assistance support schemes foodconnect">
+<div class="org-top"><span class="org-icon">🏛️</span><span class="tag">Government resource</span></div>
+<h3>SupportGoWhere</h3>
+<p>A government-supported portal for exploring assistance schemes and other support resources, including links to food assistance information.</p>
+<a class="link" href="https://supportgowhere.life.gov.sg/" target="_blank" rel="noopener">Explore SupportGoWhere ↗</a>
+</article>
+
+<div class="no-results" id="noResults">No matching resources found. Try another keyword or clear your search.</div>
+</div>
+</section>
+
+<section class="section feature">
+<div class="feature-box">
+<div>
+<span class="eyebrow">A GOOD PLACE TO START</span>
+<h2>Not Sure Which Organisation to Contact?</h2>
+<p>FoodConnect brings together food-support organisations across Singapore. You can filter the directory to explore different support types and service regions.</p>
+<a class="feature-link" href="https://foodconnect.gov.sg/directory/" target="_blank" rel="noopener">Open FoodConnect Directory ↗</a>
+</div>
+<div class="feature-side">
+<h3>What can you explore?</h3>
+<ul>
+<li>Food support by region in Singapore</li>
+<li>Cooked meals and food rations</li>
+<li>Food vouchers and fresh produce</li>
+<li>Dietary preferences and delivery options</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-head">
+<span class="eyebrow">YOUR NEXT STEPS</span>
+<h2>How to Seek Food Support</h2>
+<p>Every organisation has its own process. These steps can help you get started.</p>
+</div>
+<div class="steps">
+<article class="step"><span class="step-number">STEP 01</span><h3>Explore your options</h3><p>Use the directory to find organisations offering the type of food support you need.</p></article>
+<article class="step"><span class="step-number">STEP 02</span><h3>Contact the organisation</h3><p>Ask about current programmes, application steps, documents and eligibility requirements.</p></article>
+<article class="step"><span class="step-number">STEP 03</span><h3>Follow their guidance</h3><p>Check collection or delivery arrangements and follow the organisation's instructions.</p></article>
+</div>
+<div class="notice"><strong>Please remember:</strong> This website is an information project, not a food-aid provider. Support is not guaranteed. Services, eligibility, availability and contact details may change, so always confirm directly with the organisation before visiting or applying.</div>
+</section>
+</main>
+
+<footer><strong>SDG 2 | ZERO HUNGER</strong><p>Building awareness. Inspiring action. Working towards a world without hunger.</p></footer>
+
+<script>
+var searchInput=document.getElementById("orgSearch");
+var cards=document.querySelectorAll(".org");
+var noResults=document.getElementById("noResults");
+
+function filterOrganisations(){
+var query=searchInput.value.toLowerCase().trim();
+var visible=0;
+cards.forEach(function(card){
+var text=(card.innerText+" "+card.getAttribute("data-search")).toLowerCase();
+var match=text.includes(query);
+card.style.display=match?"flex":"none";
+if(match){visible++;}
+});
+noResults.style.display=visible===0?"block":"none";
+}
+searchInput.addEventListener("input",filterOrganisations);
+document.getElementById("clearSearch").addEventListener("click",function(){
+searchInput.value="";
+filterOrganisations();
+searchInput.focus();
+});
+</script>
+</body>
+</html>
