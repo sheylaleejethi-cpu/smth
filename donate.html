@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate Food | SDG 2 Zero Hunger</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#205b38;--dark:#163f29;--orange:#df773b;--gold:#e9bd55;--cream:#fff9f1;--sage:#edf3e8;--ink:#263b2d;--muted:#68766b}
+body{font-family:Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
+a{color:inherit}
+header{background:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 6%;box-shadow:0 3px 16px #163f2910;position:sticky;top:0;z-index:10;flex-wrap:wrap}
+.logo{text-decoration:none;color:var(--green);font-weight:800;font-size:21px;display:flex;align-items:center;gap:10px}
+.logo-icon{font-size:29px}.logo small{display:block;font-size:10px;letter-spacing:2px;color:var(--orange)}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:13px;font-weight:700;padding:9px 11px;border-radius:20px;color:#425747}
+nav a:hover,nav a.active{background:var(--green);color:white}
+.hero{padding:90px 8%;color:white;background:linear-gradient(90deg,#163f29ed,#205b38a8),url("https://images.unsplash.com/photo-1542838132-92c53300491e?w=1600") center/cover}
+.hero-inner{max-width:760px}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:800}
+h1{font-size:clamp(38px,5vw,60px);line-height:1.12;margin:14px 0 18px}
+.hero p{font-size:17px;max-width:610px;color:#eef4ed}
+.button{display:inline-block;background:var(--orange);color:white;text-decoration:none;padding:13px 22px;border-radius:6px;font-weight:700;margin-top:24px}
+.button:hover{background:#c45e27}
+.section{padding:72px 8%}
+.section-head{text-align:center;max-width:690px;margin:0 auto 38px}
+.section-head .eyebrow{color:var(--orange)}
+h2{font-size:clamp(27px,3vw,36px);line-height:1.2;color:var(--green);margin:8px 0 12px}
+.section-head p,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.card{background:white;border:1px solid #e9e8dc;border-radius:12px;padding:24px;box-shadow:0 7px 22px #163f2908}
+.food-card{text-align:left;border-top:4px solid var(--gold)}
+.food-card .icon{font-size:34px}
+.food-card h3{color:var(--green);margin:10px 0 5px;font-size:17px}
+.food-card p{font-size:13px;color:var(--muted)}
+.note{margin-top:24px;background:#fff4e7;border-left:4px solid var(--orange);padding:17px 20px;border-radius:7px;font-size:14px}
+.form-area{background:var(--sage)}
+.form-layout{max-width:1080px;margin:auto;display:grid;grid-template-columns:.85fr 1.15fr;gap:42px;align-items:start}
+.form-intro{padding:20px 0}
+.form-intro h2{font-size:34px}
+.point{display:flex;gap:13px;margin:22px 0}
+.point span{font-size:25px}
+.point strong{color:var(--green)}
+.form-card{background:white;padding:32px;border-radius:14px;box-shadow:0 12px 35px #163f2910}
+.form-card h2{font-size:26px}
+.form-card>p{color:var(--muted);font-size:14px;margin-bottom:22px}
+label{display:block;font-weight:700;font-size:13px;color:#34513d;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d8e1d6;border-radius:6px;background:#fffefa;font:14px Arial;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #9bbda2;border-color:var(--green)}
+.field{margin-bottom:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+textarea{min-height:90px;resize:vertical}
+.submit{width:100%;border:0;border-radius:6px;background:var(--green);color:white;font-weight:700;padding:14px;font-size:15px;cursor:pointer}
+.submit:hover{background:var(--dark)}
+.smallprint{text-align:center;color:#7b887d;font-size:11px;margin-top:12px}
+#confirmation{display:none;margin-top:18px;padding:16px;border-radius:8px;background:#edf7ed;border:1px solid #acd0ae;color:var(--green)}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.guide{border-top:4px solid var(--orange)}
+.guide .icon{font-size:27px}
+.guide h3{color:var(--green);margin:8px 0}
+.guide p{font-size:14px;color:var(--muted)}
+.org-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.org-links a{color:var(--green);font-weight:700;font-size:13px}
+.cta{margin:0 8% 70px;background:var(--dark);color:white;text-align:center;padding:45px 25px;border-radius:14px}
+.cta h2{color:white}.cta p{color:#e2ede3}
+.cta a{display:inline-block;background:var(--gold);color:var(--dark);padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:700;margin-top:18px}
+footer{background:var(--dark);color:#dce8dc;text-align:center;padding:28px 15px;font-size:13px}
+footer strong{color:white;letter-spacing:1px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.form-layout{grid-template-columns:1fr}.guides{grid-template-columns:1fr}}
+@media(max-width:600px){header{justify-content:center}nav{justify-content:center}nav a{font-size:11px;padding:7px}.hero{padding:65px 7%}.section{padding:55px 6%}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.form-card{padding:22px}.cta{margin:0 5% 50px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html"><span class="logo-icon">🌾</span><span>SDG 2<small>ZERO HUNGER</small></span></a>
+<nav>
+<a href="index.html">Home</a><a href="about.html">About</a><a class="active" href="donate.html">Donate Food</a><a href="find.html">Find Food</a><a href="impact.html">Our Impact</a><a href="games.html">Games & Rewards</a>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="hero-inner">
+<span class="eyebrow">GIVE WITH PURPOSE</span>
+<h1>Good Food Deserves a Second Chance.</h1>
+<p>Food that is safe to eat should not go to waste. Discover how donating suitable food can support communities and help build a more sustainable food system.</p>
+<a class="button" href="#donation-form">Explore Food Donation ↓</a>
+</div>
+</section>
+
+<section class="section">
+<div class="section-head">
+<span class="eyebrow">DONATE RESPONSIBLY</span>
+<h2>What Can You Donate?</h2>
+<p>Food donation requirements differ between organisations. These are common examples of non-perishable items that may be accepted.</p>
+</div>
+<div class="grid">
+<article class="card food-card"><div class="icon">🥫</div><h3>Canned Food</h3><p>Unopened canned vegetables, beans, fruit, fish and other pantry foods.</p></article>
+<article class="card food-card"><div class="icon">🍚</div><h3>Rice & Grains</h3><p>Sealed rice, pasta, oats and other dry staples.</p></article>
+<article class="card food-card"><div class="icon">🥣</div><h3>Breakfast Foods</h3><p>Unopened cereal, biscuits and suitable packaged breakfast items.</p></article>
+<article class="card food-card"><div class="icon">🥛</div><h3>Long-life Items</h3><p>Unopened shelf-stable milk, drinks and other suitable products.</p></article>
+</div>
+<div class="note"><strong>Important:</strong> Always check the receiving organisation's current wish list before donating. Some organisations have specific rules about packaging, expiry dates and accepted items.</div>
+</section>
+
+<section class="section form-area" id="donation-form">
+<div class="form-layout">
+<div class="form-intro">
+<span class="eyebrow">TAKE THE FIRST STEP</span>
+<h2>Plan a Food Donation</h2>
+<p class="muted">Use this sample form to explore the information a food donation enquiry might collect. It is a demonstration for this website project, not a real booking service.</p>
+<div class="point"><span>🌱</span><div><strong>Reduce waste</strong><p class="muted">Help suitable surplus food reach people who can use it.</p></div></div>
+<div class="point"><span>🤝</span><div><strong>Support communities</strong><p class="muted">Learn how food banks and community partners redistribute donations.</p></div></div>
+<div class="point"><span>📋</span><div><strong>Donate thoughtfully</strong><p class="muted">Check requirements before arranging a drop-off or collection.</p></div></div>
+</div>
+
+<div class="form-card">
+<h2>Donation Enquiry</h2>
+<p>Complete the sample details below.</p>
+<form id="foodForm">
+<div class="field"><label for="name">Name</label><input id="name" required maxlength="70" placeholder="Your name"></div>
+<div class="field"><label for="email">Email address</label><input id="email" type="email" required placeholder="you@example.com"></div>
+<div class="two">
+<div class="field"><label for="category">Food category</label><select id="category" required><option value="">Select one</option><option>Canned food</option><option>Rice and grains</option><option>Breakfast foods</option><option>Long-life items</option><option>Other</option></select></div>
+<div class="field"><label for="quantity">Approximate quantity</label><input id="quantity" type="number" min="1" max="9999" required placeholder="e.g. 10"></div>
+</div>
+<div class="field"><label for="method">Preferred next step</label><select id="method" required><option value="">Choose one</option><option>Find a drop-off point</option><option>Ask about collection</option><option>Contact an organisation</option><option>Still exploring</option></select></div>
+<div class="field"><label for="notes">Additional details (optional)</label><textarea id="notes" maxlength="500" placeholder="Food type, packaging details or questions..."></textarea></div>
+<button class="submit" type="submit">Submit Demonstration Form →</button>
+<p class="smallprint">Demo only — information is not sent or stored, and no donation is arranged.</p>
+</form>
+<div id="confirmation" role="status" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-head">
+<span class="eyebrow">A QUICK CHECKLIST</span>
+<h2>Donate Safely. Donate Well.</h2>
+<p>A thoughtful donation protects the people receiving it and helps organisations distribute food responsibly.</p>
+</div>
+<div class="guides">
+<article class="card guide"><div class="icon">📅</div><h3>Check the date</h3><p>Check date labels carefully and follow the receiving organisation's rules. Do not donate expired food.</p></article>
+<article class="card guide"><div class="icon">📦</div><h3>Check packaging</h3><p>Choose items with intact, unopened packaging. Avoid leaking, badly dented or damaged containers.</p></article>
+<article class="card guide"><div class="icon">🌡️</div><h3>Check storage</h3><p>Keep food stored as directed. Ask the organisation before donating chilled, frozen or freshly prepared food.</p></article>
+</div>
+<div class="org-links">
+<a href="https://foodbank.sg/donate-food/" target="_blank" rel="noopener">The Food Bank Singapore: donation guide ↗</a>
+<a href="https://www.nea.gov.sg/our-services/waste-management/donation-resale-and-repair-channels" target="_blank" rel="noopener">NEA: food donation channels ↗</a>
+</div>
+</section>
+
+<section class="cta">
+<h2>One thoughtful action can help.</h2>
+<p>Learn more about food support and discover ways to contribute in Singapore.</p>
+<a href="find.html">Explore Food Support Organisations →</a>
+</section>
+</main>
+
+<footer><strong>SDG 2 | ZERO HUNGER</strong><p>Building awareness. Inspiring action. Working towards a world without hunger.</p></footer>
+
+<script>
+document.getElementById("foodForm").addEventListener("submit",function(event){
+event.preventDefault();
+var donor=document.getElementById("name").value.trim();
+var category=document.getElementById("category").value;
+var quantity=document.getElementById("quantity").value;
+var message=document.getElementById("confirmation");
+message.style.display="block";
+message.textContent="Thank you, "+donor+". Your demonstration entry for "+quantity+" item(s) of "+category+" has been completed. This is a website demo only — no real donation request was sent.";
+document.getElementById("foodForm").reset();
+});
+</script>
+</body>
+</html>
