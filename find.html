@@ -4,63 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Find Food Support | SDG 2 Zero Hunger</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--green:#205b38;--dark:#163f29;--orange:#df773b;--gold:#e9bd55;--cream:#fff9f1;--sage:#edf3e8;--ink:#263b2d;--muted:#68766b}
-body{font-family:Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
-header{background:white;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 6%;box-shadow:0 3px 16px #163f2910;position:sticky;top:0;z-index:10;flex-wrap:wrap}
-.logo{text-decoration:none;color:var(--green);font-weight:800;font-size:21px;display:flex;align-items:center;gap:10px}
-.logo-icon{font-size:29px}.logo small{display:block;font-size:10px;letter-spacing:2px;color:var(--orange)}
-nav{display:flex;gap:5px;flex-wrap:wrap}
-nav a{text-decoration:none;font-size:13px;font-weight:700;padding:9px 11px;border-radius:20px;color:#425747}
-nav a:hover,nav a.active{background:var(--green);color:white}
-.hero{padding:78px 8%;background:linear-gradient(110deg,#163f29,#286b43);color:white}
-.hero-inner{max-width:850px}
-.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:800}
-h1{font-size:clamp(38px,5vw,56px);line-height:1.12;margin:14px 0}
-.hero p{max-width:650px;color:#eaf1e9;font-size:17px}
-.section{padding:68px 8%}
-.section-head{text-align:center;max-width:700px;margin:0 auto 34px}
-.section-head .eyebrow{color:var(--orange)}
-h2{font-size:clamp(27px,3vw,36px);color:var(--green);line-height:1.2;margin:8px 0 12px}
-.section-head p{color:var(--muted)}
-.search-panel{max-width:900px;margin:-28px auto 0;position:relative;background:white;border-radius:12px;padding:25px;box-shadow:0 12px 35px #163f2918}
-.search-panel label{display:block;font-weight:700;color:var(--green);margin-bottom:8px}
-.search-row{display:flex;gap:10px}
-.search-row input{flex:1;min-width:0;padding:14px;border:1px solid #d8e1d6;border-radius:6px;font-size:15px}
-.search-row button{border:0;background:var(--green);color:white;padding:0 22px;border-radius:6px;font-weight:700;cursor:pointer}
-.search-row button:hover{background:var(--dark)}
-.search-hint{font-size:12px;color:var(--muted);margin-top:10px}
-.directory{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.org{background:white;border:1px solid #e7e8dd;border-radius:12px;padding:25px;display:flex;flex-direction:column;box-shadow:0 7px 22px #163f2908}
-.org-top{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
-.org-icon{font-size:30px}
-.tag{font-size:10px;letter-spacing:1px;text-transform:uppercase;background:var(--sage);color:var(--green);padding:6px 9px;border-radius:20px;font-weight:800}
-.org h3{color:var(--green);font-size:20px;margin:13px 0 7px}
-.org p{color:var(--muted);font-size:14px}
-.org .link{display:inline-block;margin-top:18px;color:var(--green);font-weight:800;font-size:13px;text-decoration:none}
-.org .link:hover{color:var(--orange)}
-.no-results{display:none;background:white;border-radius:10px;padding:25px;text-align:center;color:var(--muted);grid-column:1/-1}
-.feature{background:var(--sage)}
-.feature-box{max-width:1050px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
-.feature h2{font-size:34px}
-.feature p{color:var(--muted);margin:12px 0}
-.feature-link{display:inline-block;background:var(--green);color:white;text-decoration:none;padding:13px 20px;border-radius:6px;font-weight:700;margin-top:12px}
-.feature-link:hover{background:var(--dark)}
-.feature-side{background:white;border-radius:12px;padding:27px;border-left:5px solid var(--gold)}
-.feature-side h3{color:var(--green);margin-bottom:10px}
-.feature-side li{margin:8px 0 8px 20px;color:var(--muted);font-size:14px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.step{background:white;border:1px solid #e9e8dc;padding:24px;border-radius:11px}
-.step-number{font-size:12px;font-weight:800;color:var(--orange);letter-spacing:1px}
-.step h3{color:var(--green);margin:8px 0}
-.step p{font-size:14px;color:var(--muted)}
-.notice{max-width:1000px;margin:35px auto 0;padding:18px 20px;background:#fff3e5;border-left:4px solid var(--orange);border-radius:7px;font-size:13px;color:#655548}
-footer{background:var(--dark);color:#dce8dc;text-align:center;padding:28px 15px;font-size:13px}
-footer strong{color:white;letter-spacing:1px}
-@media(max-width:800px){.directory,.feature-box{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
-@media(max-width:600px){header{justify-content:center}nav{justify-content:center}nav a{font-size:11px;padding:7px}.hero{padding:60px 7%}.section{padding:52px 6%}.search-row{flex-direction:column}.search-row button{padding:13px}}
-</style>
+<link rel="stylesheet" href="find.css">
+
 </head>
 <body>
 <header>
