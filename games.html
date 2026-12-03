@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Games & Rewards | SDG 2 Zero Hunger</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--green:#205b38;
+--dark:#163f29;
+--orange:#df773b;
+--gold:#e9bd55;
+--cream:#fff9f1;
+--sage:#edf3e8;
+--ink:#263b2d;
+--muted:#68766b;
+}
+body{font-family:Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+header{background:white;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 6%;box-shadow:0 3px 16px #163f2910;position:sticky;top:0;z-index:10;flex-wrap:wrap}
+.logo{text-decoration:none;color:var(--green);font-weight:800;font-size:21px;display:flex;align-items:center;gap:10px}
+.logo-icon{font-size:29px}
+.logo small{display:block;font-size:10px;letter-spacing:2px;color:var(--orange)}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:13px;font-weight:700;padding:9px 11px;border-radius:20px;color:#425747}
+nav a:hover,nav a.active{background:var(--green);color:white}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.hero{padding:75px 8%;background:linear-gradient(110deg,#163f29,#286b43);color:white}
+.hero-inner{max-width:850px}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:800}
+h1{font-size:clamp(38px,5vw,57px);line-height:1.12;margin:13px 0}
+.hero p{max-width:650px;color:#e8f0e7;font-size:17px}
+.hero-tag{display:inline-block;margin-top:22px;background:#ffffff18;border:1px solid #ffffff45;padding:8px 13px;border-radius:30px;font-size:12px}
+.section{padding:65px 8%}
+.section-head{text-align:center;max-width:700px;margin:0 auto 35px}
+.section-head .eyebrow{color:var(--orange)}
+h2{font-size:clamp(27px,3vw,35px);color:var(--green);line-height:1.2;margin:8px 0 12px}
+.section-head p{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:950px;margin:-28px auto 0;position:relative;padding:0 20px}
+.stat{background:white;border:1px solid #e9e8dc;border-radius:10px;padding:20px;text-align:center;box-shadow:0 8px 25px #163f2910}
+.stat strong{display:block;color:var(--green);font-size:29px}
+.stat span{font-size:12px;color:var(--muted);font-weight:700}
+.arcade-section{padding-top:60px}
+.game-shell{max-width:1000px;margin:auto;background:white;border:1px solid #e6e8dc;border-radius:15px;overflow:hidden;box-shadow:0 12px 35px #163f2910}
+.game-top{background:var(--dark);color:white;padding:22px 27px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.game-top h2{color:white;font-size:24px;margin:0}
+.game-top p{color:#d8e6d8;font-size:13px}
+.arcade-label{background:#ffffff18;color:var(--gold);padding:7px 12px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:1px}
+.game-content{padding:25px}
+.game-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.game-stat{background:var(--sage);padding:12px;text-align:center;border-radius:8px}
+.game-stat span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700}
+.game-stat strong{display:block;font-size:23px;color:var(--green);margin-top:3px}
+.arena{
+position:relative;
+width:100%;
+aspect-ratio:16/8.5;
+min-height:260px;
+max-height:440px;
+overflow:hidden;
+border-radius:10px;
+border:3px solid #24543a;
+background:
+radial-gradient(ellipse at 50% 100%,#dcebd6 0%,transparent 65%),
+linear-gradient(180deg,#dcebdc 0%,#eff3df 65%,#d5e3c9 100%);
+}
+.arena:before{
+content:"";
+position:absolute;
+inset:0;
+opacity:.25;
+background-image:linear-gradient(90deg,transparent 49%,#8ba88a 50%,transparent 51%),linear-gradient(transparent 49%,#8ba88a 50%,transparent 51%);
+background-size:55px 55px;
+pointer-events:none;
+}
+.arena-label{position:absolute;top:12px;left:14px;font-size:10px;letter-spacing:1px;color:#55745a;font-weight:800}
+.player{
+position:absolute;
+bottom:7%;
+left:45%;
+width:10%;
+height:18%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:clamp(30px,5vw,52px);
+filter:drop-shadow(0 4px 2px #0002);
+z-index:3;
+transition:left .07s linear;
+}
+.falling{
+position:absolute;
+top:-12%;
+width:8%;
+height:12%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:clamp(23px,4vw,38px);
+z-index:2;
+}
+.overlay{
+position:absolute;
+inset:0;
+background:#163f29d9;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+z-index:5;
+}
+.overlay-box{max-width:420px}
+.overlay h3{font-size:30px;margin-bottom:8px}
+.overlay p{color:#e6eee5;font-size:14px}
+.overlay .start-button{margin-top:18px}
+.start-button,.control-button,.secondary-button{
+border:0;border-radius:6px;padding:12px 20px;font-weight:800;cursor:pointer;transition:.2s
+}
+.start-button{background:var(--gold);color:var(--dark)}
+.start-button:hover{background:#f7d77e;transform:translateY(-2px)}
+.secondary-button{background:#e9eee7;color:var(--green)}
+.secondary-button:hover{background:#dbe6d8}
+.game-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:17px}
+.action-group{display:flex;gap:9px;flex-wrap:wrap}
+.control-button{background:var(--green);color:white;min-width:76px;font-size:17px}
+.control-button:hover{background:var(--dark)}
+.control-button:active{transform:scale(.96)}
+.keyboard-hint{font-size:12px;color:var(--muted)}
+.game-message{margin-top:15px;padding:12px 15px;border-radius:7px;background:#fff4e7;color:#77502e;font-size:13px;text-align:center}
+.instructions{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}
+.instruction{padding:17px;background:#faf9f4;border-radius:8px}
+.instruction strong{color:var(--green);display:block;margin-bottom:4px}
+.instruction p{font-size:12px;color:var(--muted)}
+.reward-section{background:var(--sage)}
+.reward-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.reward{background:white;border:1px solid #e3e8dd;border-radius:11px;padding:22px;text-align:center;position:relative}
+.reward-icon{font-size:43px;margin:10px 0}
+.reward h3{color:var(--green);font-size:16px}
+.reward p{color:var(--muted);font-size:12px;margin:5px 0 12px}
+.reward-cost{font-size:12px;font-weight:800;color:var(--orange)}
+.reward-status{display:inline-block;margin-top:12px;border-radius:20px;padding:6px 11px;font-size:11px;font-weight:800;background:#f1f0e9;color:#6b756b}
+.reward-status.unlocked{background:#e5f3e4;color:var(--green)}
+.reward-status button{border:0;background:transparent;color:inherit;font-weight:800;cursor:pointer}
+.progress-area{max-width:850px;margin:30px auto 0;background:white;border:1px solid #e2e8df;padding:22px;border-radius:10px}
+.progress-heading{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--green);font-weight:800;font-size:14px}
+.progress-track{height:12px;background:#e9eee7;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),#8ab77e);border-radius:20px;transition:width .3s}
+.impact-note{max-width:850px;margin:30px auto 0;text-align:center;color:var(--muted);font-size:14px}
+.cta{margin:0 8% 70px;background:var(--dark);color:white;text-align:center;padding:42px 25px;border-radius:14px}
+.cta h2{color:white}.cta p{color:#e2ede3}
+.cta a{display:inline-block;background:var(--gold);color:var(--dark);padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:800;margin-top:18px}
+footer{background:var(--dark);color:#dce8dc;text-align:center;padding:28px 15px;font-size:13px}
+footer strong{color:white;letter-spacing:1px}
+@media(max-width:850px){.reward-grid{grid-template-columns:repeat(2,1fr)}.instructions{grid-template-columns:1fr}.stats{padding:0 10px}}
+@media(max-width:600px){
+header{justify-content:center}
+nav{justify-content:center}
+nav a{font-size:11px;padding:7px}
+.hero{padding:60px 7%}
+.section{padding:50px 6%}
+.stats{grid-template-columns:1fr;gap:8px;margin:15px auto 0}
+.stat{padding:10px}
+.stat strong{font-size:22px}
+.game-content{padding:14px}
+.game-stats{grid-template-columns:repeat(2,1fr)}
+.arena{min-height:240px;aspect-ratio:1/1}
+.game-actions{justify-content:center}
+.keyboard-hint{text-align:center;width:100%}
+.reward-grid{gap:10px}
+.reward{padding:15px 10px}
+.reward-icon{font-size:35px}
+.cta{margin:0 5% 50px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a class="logo" href="index.html">
+<span class="logo-icon">🌾</span>
+<span>SDG 2<small>ZERO HUNGER</small></span>
+</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="donate.html">Donate Food</a>
+<a href="find.html">Find Food</a>
+<a href="impact.html">Our Impact</a>
+<a href="games.html" class="active">Games & Rewards</a>
+</nav>
+</header>
+
+<main>
+
+<section class="hero">
+<div class="hero-inner">
+<span class="eyebrow">LEARN THROUGH PLAY</span>
+<h1>Zero Hunger Arcade.</h1>
+<p>Play, collect points and unlock digital rewards while discovering how food rescue and reducing waste can make a difference.</p>
+<span class="hero-tag">🎮 PLAY FOR A PURPOSE &nbsp; | &nbsp; 🌱 LEARN ABOUT SDG 2</span>
+</div>
+</section>
+
+<div class="stats">
+<div class="stat"><strong id="totalPoints">0</strong><span>TOTAL POINTS</span></div>
+<div class="stat"><strong id="bestScore">0</strong><span>PERSONAL BEST</span></div>
+<div class="stat"><strong id="rewardCount">0 / 4</strong><span>REWARDS UNLOCKED</span></div>
+</div>
+
+<section class="section arcade-section">
+<div class="section-head">
+<span class="eyebrow">FEATURED ARCADE GAME</span>
+<h2>Food Rescue</h2>
+<p>Drive your rescue van, collect useful food supplies and avoid waste. How much food can you save before time runs out?</p>
+</div>
+
+<div class="game-shell">
+<div class="game-top">
+<div>
+<h2>🚚 Food Rescue</h2>
+<p>Collect food. Avoid obstacles. Make every second count.</p>
+</div>
+<span class="arcade-label">ARCADE CHALLENGE 01</span>
+</div>
+
+<div class="game-content">
+<div class="game-stats">
+<div class="game-stat"><span>Score</span><strong id="score">0</strong></div>
+<div class="game-stat"><span>Time</span><strong id="timer">45</strong></div>
+<div class="game-stat"><span>Lives</span><strong id="lives">❤️❤️❤️</strong></div>
+<div class="game-stat"><span>Level</span><strong id="level">1</strong></div>
+</div>
+
+<div class="arena" id="arena" tabindex="0" aria-label="Food Rescue game area. Use the left and right arrow keys or A and D to move.">
+<span class="arena-label">FOOD RESCUE ZONE</span>
+<div class="player" id="player">🚚</div>
+
+<div class="overlay" id="gameOverlay">
+<div class="overlay-box">
+<h3 id="overlayTitle">Ready to Rescue?</h3>
+<p id="overlayText">Collect falling food packages and avoid obstacles. You have 45 seconds and three lives.</p>
+<button class="start-button" id="startButton">Start Game →</button>
+</div>
+</div>
+</div>
+
+<div class="game-actions">
+<div class="action-group">
+<button class="secondary-button" id="pauseButton" type="button">Ⅱ Pause</button>
+<button class="secondary-button" id="restartButton" type="button">↻ Restart</button>
+</div>
+<div class="action-group">
+<button class="control-button" id="leftButton" type="button" aria-label="Move left">←</button>
+<button class="control-button" id="rightButton" type="button" aria-label="Move right">→</button>
+</div>
+</div>
+
+<div class="keyboard-hint">Keyboard: ← → or A / D &nbsp; • &nbsp; Use the on-screen arrows on mobile.</div>
+
+<div class="game-message" id="gameMessage" aria-live="polite">
+Collect food packages to earn points. Avoid the obstacles!
+</div>
+
+<div class="instructions">
+<div class="instruction">
+<strong>🥫 Collect food</strong>
+<p>Catch food packages as they fall to earn 10 points each.</p>
+</div>
+<div class="instruction">
+<strong>⚠️ Avoid obstacles</strong>
+<p>Colliding with an obstacle costs one life.</p>
+</div>
+<div class="instruction">
+<strong>🏆 Reach new levels</strong>
+<p>Your level increases as your score grows. Objects fall faster!</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section reward-section">
+<div class="section-head">
+<span class="eyebrow">YOUR PROGRESS HAS PURPOSE</span>
+<h2>Digital Rewards Collection</h2>
+<p>Earn points through gameplay and unlock collectible food-themed rewards. These are virtual achievements, not real food vouchers.</p>
+</div>
+
+<div class="reward-grid">
+
+<article class="reward">
+<div class="reward-icon">🍎</div>
+<h3>Apple Collector</h3>
+<p>Your first step towards becoming a Food Rescue champion.</p>
+<div class="reward-cost">100 POINTS</div>
+<div class="reward-status" id="status-apple">Locked</div>
+</article>
+
+<article class="reward">
+<div class="reward-icon">🍞</div>
+<h3>Bread Basket</h3>
+<p>A growing collection of food-saving achievements.</p>
+<div class="reward-cost">250 POINTS</div>
+<div class="reward-status" id="status-bread">Locked</div>
+</article>
+
+<article class="reward">
+<div class="reward-icon">🥬</div>
+<h3>Fresh Food Box</h3>
+<p>You've made serious progress in the arcade.</p>
+<div class="reward-cost">500 POINTS</div>
+<div class="reward-status" id="status-box">Locked</div>
+</article>
+
+<article class="reward">
+<div class="reward-icon">🏆</div>
+<h3>Food Hero Trophy</h3>
+<p>The ultimate digital recognition for your efforts.</p>
+<div class="reward-cost">1,000 POINTS</div>
+<div class="reward-status" id="status-trophy">Locked</div>
+</article>
+
+</div>
+
+<div class="progress-area">
+<div class="progress-heading">
+<span>Next reward progress</span>
+<span id="progressText">0 / 100 points</span>
+</div>
+<div class="progress-track">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+</div>
+
+<p class="impact-note" id="collectionMessage">Start playing to build your collection. Your progress is saved in this browser.</p>
+</section>
+
+<section class="section">
+<div class="section-head">
+<span class="eyebrow">THE IDEA BEHIND THE GAME</span>
+<h2>Play With a Purpose.</h2>
+<p>Food rescue is one way to reduce waste and make better use of resources. The game introduces this idea through a simple challenge: collect useful food before it is lost.</p>
+</div>
+<div class="impact-note">
+<strong style="color:#205b38">Remember:</strong> Real food assistance depends on community organisations, safe food handling and responsible distribution. A game can raise awareness, but real-world action makes a difference.
+</div>
+</section>
+
+<section class="cta">
+<h2>Ready to Take Action Beyond the Game?</h2>
+<p>Discover how you can support food donations and food assistance in Singapore.</p>
+<a href="donate.html">Explore Food Donations →</a>
+</section>
+
+</main>
+
+<footer>
+<strong>SDG 2 | ZERO HUNGER</strong>
+<p>Building awareness. Inspiring action. Working towards a world without hunger.</p>
+</footer>
+
+<script>
+var score = 0;
+var timeLeft = 45;
+var lives = 3;
+var level = 1;
+var playerPosition = 45;
+var fallingItems = [];
+var gameRunning = false;
+var paused = false;
+var gameLoop = null;
+var timerLoop = null;
+var spawnCounter = 0;
+var totalPoints = 0;
+var bestScore = 0;
+
+var rewards = [
+{id:"apple",points:100},
+{id:"bread",points:250},
+{id:"box",points:500},
+{id:"trophy",points:1000}
+];
+
+var unlockedRewards = [];
+
+function loadProgress(){
+try{
+totalPoints = Number(localStorage.getItem("zhArcadePoints")) || 0;
+bestScore = Number(localStorage.getItem("zhArcadeBest")) || 0;
+unlockedRewards = JSON.parse(localStorage.getItem("zhArcadeRewards") || "[]");
+if(!Array.isArray(unlockedRewards)){unlockedRewards=[];}
+}catch(error){
+totalPoints=0;
+bestScore=0;
+unlockedRewards=[];
+}
+updateProgress();
+}
+
+function saveProgress(){
+try{
+localStorage.setItem("zhArcadePoints",totalPoints);
+localStorage.setItem("zhArcadeBest",bestScore);
+localStorage.setItem("zhArcadeRewards",JSON.stringify(unlockedRewards));
+}catch(error){
+document.getElementById("collectionMessage").textContent =
+"Progress is available for this session, but browser storage is unavailable.";
+}
+}
+
+function updateProgress(){
+document.getElementById("totalPoints").textContent=totalPoints;
+document.getElementById("bestScore").textContent=bestScore;
+document.getElementById("rewardCount").textContent=unlockedRewards.length+" / 4";
+
+var nextReward = rewards.find(function(reward){
+return totalPoints < reward.points;
+});
+
+var previousThreshold = 0;
+if(nextReward){
+for(var i=0;i<rewards.length;i++){
+if(rewards[i].points===nextReward.points){
+previousThreshold=i===0?0:rewards[i-1].points;
+break;
+}
+}
+var progress = totalPoints-previousThreshold;
+var required = nextReward.points-previousThreshold;
+document.getElementById("progressText").textContent=progress+" / "+required+" points";
+document.getElementById("progressFill").style.width=(progress/required*100)+"%";
+}else{
+document.getElementById("progressText").textContent="All rewards unlocked!";
+document.getElementById("progressFill").style.width="100%";
+}
+
+rewards.forEach(function(reward){
+var element=document.getElementById("status-"+reward.id);
+if(unlockedRewards.includes(reward.id)){
+element.className="reward-status unlocked";
+element.textContent="✓ UNLOCKED";
+}else{
+element.className="reward-status";
+element.textContent="LOCKED";
+}
+});
+
+document.getElementById("collectionMessage").textContent=
+unlockedRewards.length===4
+?"Amazing! You have collected every digital reward."
+:"You have unlocked "+unlockedRewards.length+" out of 4 digital rewards. Keep playing to collect more!";
+}
+
+function updateGameStats(){
+document.getElementById("score").textContent=score;
+document.getElementById("timer").textContent=timeLeft;
+document.getElementById("lives").textContent="❤️".repeat(lives)+"🖤".repeat(3-lives);
+document.getElementById("level").textContent=level;
+}
+
+function setMessage(message){
+document.getElementById("gameMessage").textContent=message;
+}
+
+function movePlayer(direction){
+if(!gameRunning || paused){return;}
+playerPosition+=direction*6;
+if(playerPosition<0){playerPosition=0;}
+if(playerPosition>90){playerPosition=90;}
+document.getElementById("player").style.left=playerPosition+"%";
+}
+
+function spawnItem(){
+var isObstacle=Math.random()<0.28;
+var item=document.createElement("div");
+item.className="falling";
+item.textContent=isObstacle
+?["🪨","🗑️","🥀"][Math.floor(Math.random()*3)]
+:["🥫","🍎","🍞","🥕","🥬","🍚"][Math.floor(Math.random()*6)];
+
+var x=Math.random()*88;
+item.style.left=x+"%";
+document.getElementById("arena").appendChild(item);
+
+fallingItems.push({
+element:item,
+x:x,
+y:-12,
+obstacle:isObstacle
+});
+}
+
+function removeItem(index){
+var item=fallingItems[index];
+if(item.element.parentNode){
+item.element.parentNode.removeChild(item.element);
+}
+fallingItems.splice(index,1);
+}
+
+function gameTick(){
+if(!gameRunning || paused){return;}
+
+spawnCounter++;
+var spawnSpeed=Math.max(15,29-(level*2));
+
+if(spawnCounter>=spawnSpeed){
+spawnItem();
+spawnCounter=0;
+}
+
+for(var i=fallingItems.length-1;i>=0;i--){
+var item=fallingItems[i];
+item.y+=0.55+(level*0.12);
+item.element.style.top=item.y+"%";
+
+var playerNear=item.y>72 && item.y<91;
+var horizontalDistance=Math.abs(item.x-playerPosition);
+
+if(playerNear && horizontalDistance<9){
+if(item.obstacle){
+lives--;
+setMessage("Obstacle hit! Be careful — you lost one life.");
+}else{
+score+=10;
+level=1+Math.floor(score/100);
+setMessage("Food rescued! +10 points. Keep going!");
+}
+removeItem(i);
+updateGameStats();
+
+if(lives<=0){
+endGame("No lives remaining!");
+return;
+}
+continue;
+}
+
+if(item.y>105){
+removeItem(i);
+}
+}
+}
+
+function startGame(){
+if(gameRunning){return;}
+
+if(paused){
+paused=false;
+gameRunning=true;
+document.getElementById("gameOverlay").style.display="none";
+document.getElementById("pauseButton").textContent="Ⅱ Pause";
+setMessage("Game resumed. Keep rescuing food!");
+runLoops();
+return;
+}
+
+score=0;
+timeLeft=45;
+lives=3;
+level=1;
+playerPosition=45;
+spawnCounter=0;
+fallingItems.forEach(function(item){
+if(item.element.parentNode){item.element.remove();}
+});
+fallingItems=[];
+document.getElementById("player").style.left="45%";
+updateGameStats();
+
+gameRunning=true;
+paused=false;
+document.getElementById("gameOverlay").style.display="none";
+document.getElementById("pauseButton").textContent="Ⅱ Pause";
+setMessage("The rescue mission has started!");
+runLoops();
+}
+
+function runLoops(){
+clearInterval(gameLoop);
+clearInterval(timerLoop);
+
+gameLoop=setInterval(gameTick,30);
+
+timerLoop=setInterval(function(){
+if(!gameRunning || paused){return;}
+timeLeft--;
+updateGameStats();
+if(timeLeft<=0){
+endGame("Time is up!");
+}
+},1000);
+}
+
+function pauseGame(){
+if(!gameRunning && !paused){return;}
+
+if(gameRunning){
+gameRunning=false;
+paused=true;
+clearInterval(gameLoop);
+clearInterval(timerLoop);
+document.getElementById("overlayTitle").textContent="Game Paused";
+document.getElementById("overlayText").textContent="Take a break. Your current round is waiting for you.";
+document.getElementById("startButton").textContent="Resume Game →";
+document.getElementById("gameOverlay").style.display="flex";
+document.getElementById("pauseButton").textContent="▶ Resume";
+}else if(paused){
+startGame();
+}
+}
+
+function endGame(reason){
+gameRunning=false;
+paused=false;
+clearInterval(gameLoop);
+clearInterval(timerLoop);
+
+if(score>bestScore){bestScore=score;}
+
+var earned=Math.floor(score/10);
+totalPoints+=earned;
+
+var newlyUnlocked=[];
+rewards.forEach(function(reward){
+if(totalPoints>=reward.points && !unlockedRewards.includes(reward.id)){
+unlockedRewards.push(reward.id);
+newlyUnlocked.push(reward.id);
+}
+});
+
+saveProgress();
+updateProgress();
+updateGameStats();
+
+document.getElementById("overlayTitle").textContent="Rescue Complete!";
+document.getElementById("overlayText").textContent=
+reason+" Your score: "+score+". You earned "+earned+" points.";
+
+if(newlyUnlocked.length>0){
+document.getElementById("overlayText").textContent+=
+" New reward unlocked: "+newlyUnlocked.join(", ")+"!";
+}
+
+document.getElementById("startButton").textContent="Play Again →";
+document.getElementById("gameOverlay").style.display="flex";
+document.getElementById("pauseButton").textContent="Ⅱ Pause";
+setMessage("Round complete! You earned "+earned+" digital points.");
+}
+
+document.getElementById("startButton").addEventListener("click",startGame);
+document.getElementById("pauseButton").addEventListener("click",pauseGame);
+document.getElementById("restartButton").addEventListener("click",function(){
+gameRunning=false;
+paused=false;
+clearInterval(gameLoop);
+clearInterval(timerLoop);
+document.getElementById("gameOverlay").style.display="flex";
+document.getElementById("overlayTitle").textContent="Ready for Another Round?";
+document.getElementById("overlayText").textContent="Start a fresh 45-second rescue mission. Your saved points and rewards will remain.";
+document.getElementById("startButton").textContent="Start Again →";
+document.getElementById("pauseButton").textContent="Ⅱ Pause";
+});
+
+document.getElementById("leftButton").addEventListener("click",function(){
+movePlayer(-1);
+});
+document.getElementById("rightButton").addEventListener("click",function(){
+movePlayer(1);
+});
+
+document.addEventListener("keydown",function(event){
+var tag=event.target.tagName;
+if(tag==="INPUT" || tag==="TEXTAREA" || tag==="SELECT"){return;}
+
+if(["ArrowLeft","ArrowRight"].includes(event.key)){
+event.preventDefault();
+if(event.key==="ArrowLeft"){movePlayer(-1);}
+if(event.key==="ArrowRight"){movePlayer(1);}
+}
+
+if(event.key.toLowerCase()==="a"){movePlayer(-1);}
+if(event.key.toLowerCase()==="d"){movePlayer(1);}
+});
+
+loadProgress();
+updateGameStats();
+</script>
+
+</body>
+</html>
