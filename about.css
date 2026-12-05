@@ -1,4 +1,16 @@
-
+header{background:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 6%;box-shadow:0 3px 16px #163f2910;position:sticky;top:0;z-index:10;flex-wrap:wrap}
+.logo{text-decoration:none;color:var(--green);font-weight:800;font-size:21px;display:flex;align-items:center;gap:10px}
+.logo-icon{font-size:29px}.logo small{display:block;font-size:10px;letter-spacing:2px;color:var(--orange)}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:13px;font-weight:700;padding:9px 11px;border-radius:20px;color:#425747}
+nav a:hover,nav a.active{background:var(--green);color:white}
+.hero{padding:90px 8%;color:white;background:linear-gradient(90deg,#163f29ed,#205b38a8),url("https://images.unsplash.com/photo-1542838132-92c53300491e?w=1600") center/cover}
+.hero-inner{max-width:760px}
+eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:800}
+h1{font-size:clamp(38px,5vw,60px);line-height:1.12;margin:14px 0 18px}
+.hero p{font-size:17px;max-width:610px;color:#eef4ed}
+.button{display:inline-block;background:var(--orange);color:white;text-decoration:none;padding:13px 22px;border-radius:6px;font-weight:700;margin-top:24px}
+.button:hover{background:#c45e27}
 .about-page {
 color: #263b2d;
 background: #fffaf0;
@@ -165,4 +177,66 @@ padding: 50px 6%;
 .about-image {
 height: 240px;
 }
+}
+
+/* HEADER FIX */
+
+header {
+    background: #ffffff !important;
+    width: 100%;
+    min-height: 76px;
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 6%;
+    box-shadow: 0 3px 16px rgba(22, 63, 41, 0.10);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    flex-wrap: wrap;
+}
+
+.logo {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #174c32;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.logo-icon {
+    font-size: 29px;
+}
+
+.logo small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #c8793d;
+}
+
+nav {
+    display: flex !important;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    display: inline-block;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 11px;
+    border-radius: 20px;
+    color: #425747;
+}
+
+nav a:hover,
+nav a.active {
+    background: #174c32;
+    color: white;
 }

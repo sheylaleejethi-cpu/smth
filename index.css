@@ -1,4 +1,9 @@
 
+/* =====================================
+SDG 2 | ZERO HUNGER
+HOMEPAGE CSS
+===================================== */
+
 * {
 margin: 0;
 padding: 0;
@@ -11,68 +16,9 @@ background: #ffffff;
 color: #333;
 }
 
-/* HEADER */
-
-.site-header {
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 18px 5%;
-background: white;
-box-shadow: 0 3px 15px rgba(0,0,0,0.08);
-position: sticky;
-top: 0;
-z-index: 1000;
-flex-wrap: wrap;
-gap: 15px;
-}
-
-.logo {
-display: flex;
-align-items: center;
-gap: 10px;
-color: #205b38;
-text-decoration: none;
-font-size: 23px;
-font-weight: bold;
-}
-
-.logo-symbol {
-font-size: 35px;
-}
-
-.logo small {
-display: block;
-font-size: 10px;
-letter-spacing: 2px;
-color: #e47735;
-margin-top: 3px;
-}
-
-.site-header nav {
-display: flex;
-align-items: center;
-flex-wrap: wrap;
-gap: 8px;
-}
-
-.site-header nav a {
-text-decoration: none;
-color: #444;
-font-size: 14px;
-font-weight: bold;
-padding: 11px 13px;
-border-radius: 7px;
-transition: 0.3s;
-}
-
-.site-header nav a:hover,
-.site-header nav a.active {
-background: #eaf3e9;
-color: #205b38;
-}
-
-/* HERO */
+/* =====================================
+HERO SECTION
+===================================== */
 
 .home-hero {
 display: flex;
@@ -127,6 +73,8 @@ background: #c95e24;
 transform: translateY(-3px);
 }
 
+/* HERO IMAGE */
+
 .home-hero-image {
 flex: 1;
 }
@@ -139,20 +87,24 @@ border-radius: 18px;
 box-shadow: 0 12px 30px rgba(0,0,0,0.12);
 }
 
-/* COLOUR STRIP */
+/* =====================================
+COLOUR STRIP
+===================================== */
 
 .home-colour-strip {
 height: 12px;
 background: linear-gradient(
-to right,
-#205b38,
-#4b8b50,
-#e47735,
-#f2c45c
+    to right,
+    #205b38,
+    #4b8b50,
+    #e47735,
+    #f2c45c
 );
 }
 
-/* INTRODUCTION */
+/* =====================================
+INTRODUCTION
+===================================== */
 
 .home-intro {
 text-align: center;
@@ -174,7 +126,9 @@ max-width: 800px;
 margin: auto;
 }
 
-/* TOPIC CARDS */
+/* =====================================
+TOPIC CARDS
+===================================== */
 
 .home-topics {
 padding: 65px 8%;
@@ -238,7 +192,9 @@ font-weight: bold;
 font-size: 14px;
 }
 
-/* DONATION BANNER */
+/* =====================================
+DONATION BANNER
+===================================== */
 
 .home-donation {
 display: flex;
@@ -268,6 +224,8 @@ margin-bottom: 25px;
 color: #e5eee6;
 }
 
+/* LIGHT BUTTON */
+
 .home-button-light {
 background: #f2c45c;
 color: #23472e;
@@ -277,11 +235,15 @@ color: #23472e;
 background: #ffda83;
 }
 
+/* DECORATION */
+
 .home-donation-decoration {
 font-size: 100px;
 }
 
-/* FOOTER */
+/* =====================================
+FOOTER
+===================================== */
 
 .home-footer {
 background: #163f29;
@@ -297,50 +259,53 @@ letter-spacing: 2px;
 margin-bottom: 5px;
 }
 
-/* MOBILE */
+/* =====================================
+TABLET RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 900px) {
+
 .home-card-container {
-grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr);
 }
 
 .home-hero h1 {
-font-size: 40px;
+    font-size: 40px;
 }
+
 }
+
+/* =====================================
+MOBILE RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 700px) {
-.site-header {
-justify-content: center;
-}
-
-.site-header nav {
-justify-content: center;
-}
 
 .home-hero {
-flex-direction: column;
-padding: 50px 6%;
+    flex-direction: column;
+    padding: 50px 6%;
 }
 
 .home-hero h1 {
-font-size: 36px;
+    font-size: 36px;
 }
 
 .home-hero-image img {
-height: 250px;
+    height: 250px;
 }
 
 .home-card-container {
-grid-template-columns: 1fr;
+    grid-template-columns: 1fr;
 }
 
 .home-donation {
-margin: 35px 5%;
-padding: 40px 7%;
+    margin: 35px 5%;
+    padding: 40px 7%;
 }
 
 .home-donation-decoration {
-display: none;
+    display: none;
 }
+
 }
+
